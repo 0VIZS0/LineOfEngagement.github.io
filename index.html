@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE OF ENGAGEMENT // Tactical Security Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">
+        <span class="rec-dot"></span>
+        <span>LINE OF ENGAGEMENT</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#systems" data-i18n="nav_systems">// СИСТЕМЫ</a>
+          <a href="#status" data-i18n="nav_status">// СТАТУС</a>
+          <a href="#footage" data-i18n="nav_footage">// ЗАПИСИ</a>
+          <a href="#support" data-i18n="nav_support">// ПОДДЕРЖКА</a>
+        </nav>
+        <span id="hud-clock">00:00:00 UTC</span>
+        <button id="lang-toggle" class="lang-btn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hud-tag" data-i18n="hero_tag">STATUS: PRE-ALPHA // UNREAL ENGINE 5.7</div>
+        <h1>Line of Engagement</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Тактический шутер от первого лица и симулятор службы безопасности на закрытой военной территории. 
+          Жёсткий устав, реалистичная баллистика, работа с рацией и цена каждой ошибки в условиях нарастающей тревоги.
+        </p>
+        <div class="cta-group">
+          <a href="https://discord.gg/aawrXtTVjp" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_discord">
+            [ DISCORD-СЕРВЕР РАЗРАБОТКИ ]
+          </a>
+          <a href="https://dalink.to/lineofengagement" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_dalink">
+            [ ПОДДЕРЖАТЬ НА DALINK ]
+          </a>
+        </div>
+
+        <div class="telemetry-strip">
+          <span>PERSPECTIVE: <strong>TRUE FIRST PERSON</strong></span>
+          <span>ENGINE: <strong>UNREAL ENGINE 5.7</strong></span>
+          <span>DEV MODEL: <strong>SOLO INDIE</strong></span>
+          <span>COMMS: <strong>VOICE / WHISPER RADIO</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">01 // CORE MECHANICS</span>
+          <h2 data-i18n="sec_systems">Ключевые системы</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-id">SYS_01 // BODYCAM &amp; TFP</div>
+            <h3 data-i18n="sys1_t">True First Person</h3>
+            <p data-i18n="sys1_d">Полноценное физическое тело персонажа без отдельной «летающей» пары рук. Ощущение веса снаряжения, честная работа с разгрузкой, ключ-картами и оружием.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-id">SYS_02 // MEDICAL PROTOCOL</div>
+            <h3 data-i18n="sys2_t">Детальная система ранений</h3>
+            <p data-i18n="sys2_d">Никакой полоски HP. Учитываются объём крови, скорость кровопотери и болевой шок, влияющие на координацию, зрение и возможность продолжать патруль.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-id">SYS_03 // TACTICAL COMMS</div>
+            <h3 data-i18n="sys3_t">Голосовая рация (Whisper)</h3>
+            <p data-i18n="sys3_d">Распознавание тактических команд голосом. Запрашивай поддержку, докладывай обстановку на КПП и координируй действия по регламенту объекта.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-id">SYS_04 // ZONE SECURITY</div>
+            <h3 data-i18n="sys4_t">Патруль и режим объекта</h3>
+            <p data-i18n="sys4_d">Закрытый военный городок и периметр. Проверка пропусков, досмотр, реагирование на нештатные ситуации и угрозы уровня РХБЗ.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-id">SYS_05 // GEAR INTERACTION</div>
+            <h3 data-i18n="sys5_t">Тактическое снаряжение</h3>
+            <p data-i18n="sys5_d">Прямое взаимодействие с подсумками, плитником, рацией и средствами защиты в реальном времени без перегруженных аркадных меню.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-id">SYS_06 // ATMOSPHERE</div>
+            <h3 data-i18n="sys6_t">Напряжение и неизвестность</h3>
+            <p data-i18n="sys6_d">Холодный индустриальный реализм, ночные смены, звуковой дизайн на FMOD и постоянное чувство надвигающейся катастрофы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">02 // DEVELOPMENT TELEMETRY</span>
+          <h2 data-i18n="sec_status">Текущий прогресс</h2>
+        </div>
+
+        <div class="status-list">
+          <div class="status-item">
+            <span data-i18n="st_1">Базовая система ранений (BloodVolume / PainShock / BleedingRate)</span>
+            <span class="badge badge-done">IMPLEMENTED</span>
+          </div>
+          <div class="status-item">
+            <span data-i18n="st_2">Инвентарь, разгрузка и система взаимодействия (BPI_Interactable)</span>
+            <span class="badge badge-done">IMPLEMENTED</span>
+          </div>
+          <div class="status-item">
+            <span data-i18n="st_3">Голосовое распознавание команд рации (Whisper Integration)</span>
+            <span class="badge badge-done">IMPLEMENTED</span>
+          </div>
+          <div class="status-item">
+            <span data-i18n="st_4">Модульная оружейная система, баллистика и True First Person ADS</span>
+            <span class="badge badge-wip">IN PROGRESS</span>
+          </div>
+          <div class="status-item">
+            <span data-i18n="st_5">Военный городок (4×4 км), патрульные маршруты и ИИ персонала</span>
+            <span class="badge badge-next">PLANNED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="footage">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">03 // DEVLOG &amp; FOOTAGE</span>
+          <h2 data-i18n="sec_footage">Материалы с полигона</h2>
+        </div>
+
+        <div class="media-frame">
+          <span class="media-corner tl">CAM_01 // SECTOR-B PERIMETER</span>
+          <span class="media-corner tr">● REC</span>
+          <p style="color: var(--accent-amber); margin-bottom: 8px;" data-i18n="media_title">[ СЛОТ ДЛЯ ТРЕЙЛЕРА ИЛИ СКРИНШОТОВ ИЗ UE 5.7 ]</p>
+          <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 500px;" data-i18n="media_sub">
+            Сюда можно вставить видео-фон с ночным дождём или галерею актуальных кадров билда.
+          </p>
+          <span class="media-corner bl">UE 5.7 BUILD // WIP</span>
+          <span class="media-corner br">GRID: 4000x4000M</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="support-box">
+          <div class="support-text">
+            <span class="section-code">04 // SUPPORT &amp; COMMS</span>
+            <h2 data-i18n="sup_title">Поддержать соло-разработку</h2>
+            <p data-i18n="sup_desc">
+              Проект создаётся в одиночку. Любая поддержка через DALink помогает с ассетами, 
+              звуком и развитием игры, а в Discord публикуются регулярные девлоги и закрытые тесты.
+            </p>
+          </div>
+          <div class="cta-group">
+            <a href="https://dalink.to/lineofengagement" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_dalink">
+              [ ПОДДЕРЖАТЬ НА DALINK ]
+            </a>
+            <a href="https://discord.gg/aawrXtTVjp" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_discord">
+              [ DISCORD-СЕРВЕР РАЗРАБОТКИ ]
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 16px;">
+      <span>© 2026 LINE OF ENGAGEMENT. SOLO INDIE PROJECT.</span>
+      <span>BUILD STATUS: PRE-ALPHA // UNREAL ENGINE 5.7</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
