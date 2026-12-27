@@ -38,6 +38,27 @@ const translations = {
     sec_footage: "Материалы с полигона",
     media_title: "[ СЛОТ ДЛЯ ТРЕЙЛЕРА ИЛИ СКРИНШОТОВ ИЗ UE 5.7 ]",
     media_sub: "Сюда можно вставить видео-фон с ночным дождём или галерею актуальных кадров билда.",
+    cam1_btn: "CAM_01 // КПП",
+    cam2_btn: "CAM_02 // ПЕРИМЕТР",
+    cam3_btn: "CAM_03 // СЕКТОР РХБЗ",
+    cam1_label: "CAM_01 // КПП",
+    cam2_label: "CAM_02 // ПЕРИМЕТР",
+    cam3_label: "CAM_03 // СЕКТОР РХБЗ",
+    cam1_desc: "Шлагбаум, проверка пропусков и досмотр транспорта.",
+    cam2_desc: "Внешнее ограждение, ночной патрульный маршрут.",
+    cam3_desc: "Зона ограниченного доступа. Обязательны средства защиты.",
+    btn_dossier: "[ ДОСЬЕ ОБЪЕКТА ]",
+    dos_code: "БРИФИНГ // ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ",
+    dos_close: "Закрыть",
+    dos_title: "Досье объекта",
+    dos_obj_t: "Объект",
+    dos_obj_d: "Закрытый военный городок и периметр, 4×4 км",
+    dos_role_t: "Роль",
+    dos_role_d: "Сотрудник службы безопасности",
+    dos_duty_t: "Задачи",
+    dos_duty_d: "Проверка пропусков, досмотр, патрулирование, доклады по рации",
+    dos_threat_t: "Угрозы",
+    dos_threat_d: "Нештатные ситуации, в том числе уровня РХБЗ",
     sup_title: "Поддержать соло-разработку",
     sup_desc: "Проект создаётся в одиночку. Любая поддержка через DALink помогает с ассетами, звуком и развитием игры, а в Discord публикуются регулярные девлоги и закрытые тесты."
   },
@@ -72,6 +93,27 @@ const translations = {
     sec_footage: "Field Footage",
     media_title: "[ SLOT FOR UE 5.7 TRAILER OR SCREENSHOTS ]",
     media_sub: "Drop in a looping night-rain gameplay video or an interactive screenshot gallery from the current build.",
+    cam1_btn: "CAM_01 // CHECKPOINT",
+    cam2_btn: "CAM_02 // PERIMETER",
+    cam3_btn: "CAM_03 // CBRN SECTOR",
+    cam1_label: "CAM_01 // CHECKPOINT",
+    cam2_label: "CAM_02 // PERIMETER",
+    cam3_label: "CAM_03 // CBRN SECTOR",
+    cam1_desc: "Barrier gate, ID checks and vehicle inspection.",
+    cam2_desc: "Outer fence line, night patrol route.",
+    cam3_desc: "Restricted zone. Protective equipment required.",
+    btn_dossier: "[ SITE DOSSIER ]",
+    dos_code: "BRIEFING // FOR OFFICIAL USE ONLY",
+    dos_close: "Close",
+    dos_title: "Site Dossier",
+    dos_obj_t: "Site",
+    dos_obj_d: "Closed military town and perimeter, 4×4 km",
+    dos_role_t: "Role",
+    dos_role_d: "Security service officer",
+    dos_duty_t: "Duties",
+    dos_duty_d: "ID checks, searches, patrols, radio reports",
+    dos_threat_t: "Threats",
+    dos_threat_d: "Security incidents, including CBRN-level",
     sup_title: "Support Solo Development",
     sup_desc: "Built by a solo developer. Any support via DALink goes directly toward assets, audio, and development, while Discord hosts regular devlogs and closed playtests."
   }
@@ -91,4 +133,102 @@ langBtn.addEventListener('click', () => {
       el.textContent = translations[currentLang][key];
     }
   });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', translations[currentLang][el.dataset.i18nAria]);
+  });
 });
+
+// CCTV camera switcher
+const camFrame = document.getElementById('cam-frame');
+const camButtons = document.querySelectorAll('.cam-btn');
+
+function setI18nKey(id, key) {
+  const el = document.getElementById(id);
+  el.setAttribute('data-i18n', key);
+  el.textContent = translations[currentLang][key];
+}
+
+camButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cam = btn.dataset.cam;
+    if (camFrame.dataset.cam === cam) return;
+
+    camFrame.dataset.cam = cam;
+    camButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    setI18nKey('cam-label', `cam${cam}_label`);
+    setI18nKey('cam-desc', `cam${cam}_desc`);
+
+    // Reflow between remove and add restarts the animation on rapid clicks
+    camFrame.classList.remove('glitch');
+    void camFrame.offsetWidth;
+    camFrame.classList.add('glitch');
+  });
+});
+
+camFrame.addEventListener('animationend', e => {
+  if (e.animationName === 'glitch-noise') camFrame.classList.remove('glitch');
+});
+
+// Site dossier modal (Esc is handled natively by <dialog>)
+const dossier = document.getElementById('dossier');
+document.getElementById('dossier-open').addEventListener('click', () => dossier.showModal());
+
+// Scroll reveal: the hidden state is added by JS, so content stays visible without it
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  document.querySelectorAll('main section:not(.hero)').forEach(section => {
+    section.classList.add('reveal');
+    revealObserver.observe(section);
+  });
+}
+
+// Tactical click SFX (off by default, choice is remembered)
+const sfxBtn = document.getElementById('sfx-toggle');
+let sfxOn = false;
+let audioCtx = null;
+try { sfxOn = localStorage.getItem('sfx') === 'on'; } catch (e) {}
+
+function renderSfx() {
+  sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+  sfxBtn.setAttribute('aria-pressed', String(sfxOn));
+}
+
+function playClick() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  audioCtx = audioCtx || new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(1800, t);
+  osc.frequency.exponentialRampToValueAtTime(180, t + 0.04);
+  gain.gain.setValueAtTime(0.08, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t);
+  osc.stop(t + 0.05);
+}
+
+sfxBtn.addEventListener('click', () => {
+  sfxOn = !sfxOn;
+  try { localStorage.setItem('sfx', sfxOn ? 'on' : 'off'); } catch (e) {}
+  renderSfx();
+});
+
+// Registered after the toggle handler, so turning SFX on clicks and turning it off is silent
+document.addEventListener('click', e => {
+  if (sfxOn && e.target.closest('button, .btn')) playClick();
+});
+
+renderSfx();

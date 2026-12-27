@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LINE OF ENGAGEMENT // Tactical Security Sim</title>
+  <meta name="description" content="Тактический бодикам-шутер от первого лица и симулятор службы охраны на закрытой военной территории. Unreal Engine 5.7, pre-alpha." />
+  <meta name="theme-color" content="#080a0c" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080a0c'/%3E%3Cg fill='none' stroke='%23dce2ea' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d64045'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Line of Engagement" />
+  <meta property="og:title" content="LINE OF ENGAGEMENT // Tactical Security Sim" />
+  <meta property="og:description" content="Тактический бодикам-шутер и симулятор охраны на Unreal Engine 5.7: жёсткий устав, реалистичная баллистика, рация и цена каждой ошибки." />
+  <meta property="og:url" content="https://0vizs0.github.io/LineOfEngagement.github.io/" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LINE OF ENGAGEMENT // Tactical Security Sim" />
+  <meta name="twitter:description" content="Тактический бодикам-шутер и симулятор охраны на Unreal Engine 5.7: жёсткий устав, реалистичная баллистика, рация и цена каждой ошибки." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -22,6 +38,7 @@
           <a href="#support" data-i18n="nav_support">// ПОДДЕРЖКА</a>
         </nav>
         <span id="hud-clock">00:00:00 UTC</span>
+        <button type="button" id="sfx-toggle" class="lang-btn" aria-pressed="false">SFX: OFF</button>
         <button id="lang-toggle" class="lang-btn">EN</button>
       </div>
     </div>
@@ -44,6 +61,8 @@
             [ ПОДДЕРЖАТЬ НА DALINK ]
           </a>
         </div>
+
+        <button type="button" class="dossier-open" id="dossier-open" aria-haspopup="dialog" data-i18n="btn_dossier">[ ДОСЬЕ ОБЪЕКТА ]</button>
 
         <div class="telemetry-strip">
           <span>PERSPECTIVE: <strong>TRUE FIRST PERSON</strong></span>
@@ -140,9 +159,16 @@
           <h2 data-i18n="sec_footage">Материалы с полигона</h2>
         </div>
 
-        <div class="media-frame">
-          <span class="media-corner tl">CAM_01 // SECTOR-B PERIMETER</span>
+        <div class="cam-switch">
+          <button type="button" class="cam-btn" data-cam="1" aria-pressed="true" data-i18n="cam1_btn">CAM_01 // КПП</button>
+          <button type="button" class="cam-btn" data-cam="2" aria-pressed="false" data-i18n="cam2_btn">CAM_02 // ПЕРИМЕТР</button>
+          <button type="button" class="cam-btn" data-cam="3" aria-pressed="false" data-i18n="cam3_btn">CAM_03 // СЕКТОР РХБЗ</button>
+        </div>
+
+        <div class="media-frame" id="cam-frame" data-cam="1">
+          <span class="media-corner tl" id="cam-label" data-i18n="cam1_label">CAM_01 // КПП</span>
           <span class="media-corner tr">● REC</span>
+          <p class="cam-desc" id="cam-desc" aria-live="polite" data-i18n="cam1_desc">Шлагбаум, проверка пропусков и досмотр транспорта.</p>
           <p style="color: var(--accent-amber); margin-bottom: 8px;" data-i18n="media_title">[ СЛОТ ДЛЯ ТРЕЙЛЕРА ИЛИ СКРИНШОТОВ ИЗ UE 5.7 ]</p>
           <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 500px;" data-i18n="media_sub">
             Сюда можно вставить видео-фон с ночным дождём или галерею актуальных кадров билда.
@@ -176,6 +202,26 @@
       </div>
     </section>
   </main>
+
+  <dialog class="dossier" id="dossier" aria-labelledby="dossier-title">
+    <div class="dossier-head">
+      <span class="section-code" data-i18n="dos_code">БРИФИНГ // ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</span>
+      <form method="dialog">
+        <button class="dossier-close" aria-label="Закрыть" data-i18n-aria="dos_close">✕</button>
+      </form>
+    </div>
+    <h2 id="dossier-title" data-i18n="dos_title">Досье объекта</h2>
+    <dl>
+      <dt data-i18n="dos_obj_t">Объект</dt>
+      <dd data-i18n="dos_obj_d">Закрытый военный городок и периметр, 4×4 км</dd>
+      <dt data-i18n="dos_role_t">Роль</dt>
+      <dd data-i18n="dos_role_d">Сотрудник службы безопасности</dd>
+      <dt data-i18n="dos_duty_t">Задачи</dt>
+      <dd data-i18n="dos_duty_d">Проверка пропусков, досмотр, патрулирование, доклады по рации</dd>
+      <dt data-i18n="dos_threat_t">Угрозы</dt>
+      <dd data-i18n="dos_threat_d">Нештатные ситуации, в том числе уровня РХБЗ</dd>
+    </dl>
+  </dialog>
 
   <footer>
     <div class="container" style="display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 16px;">
