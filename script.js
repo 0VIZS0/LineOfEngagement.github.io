@@ -258,3 +258,36 @@ document.addEventListener('click', e => {
 });
 
 renderSfx();
+
+
+async function loadDiscordWidget() {
+  const guildId = '1578398833640210486';
+  const apiUrl = 'https://discord.com' + '/api/guilds/' + guildId + '/widget.json';
+  const countEl = document.getElementById('dc-count');
+  const membersEl = document.getElementById('dc-members');
+
+  try {
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error('Widget disabled');
+    const data = await res.json();
+
+    countEl.textContent = 'ONLINE: ' + (data.presence_count || 0);
+
+    if (data.members && data.members.length > 0) {
+      membersEl.innerHTML = data.members.slice(0, 6).map(m =>
+        '<div class="dc-member">' +
+          '<img src="' + m.avatar_url + '" alt="">' +
+          '<span>' + m.username + '</span>' +
+          '<span class="dc-member-status">' + m.status + '</span>' +
+        '</div>'
+      ).join('');
+    } else {
+      membersEl.innerHTML = '<div class="dc-placeholder">FREQ CLEAR // 0 ACTIVE OPERATORS</div>';
+    }
+  } catch (e) {
+    countEl.textContent = 'NODE ACTIVE';
+    membersEl.innerHTML = '<div class="dc-placeholder">DIRECT COMMS LINK READY</div>';
+  }
+}
+
+loadDiscordWidget();

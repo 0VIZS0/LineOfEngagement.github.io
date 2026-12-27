@@ -690,3 +690,114 @@ body::before {
   z-index: 1;
   pointer-events: none;
 }
+
+.support-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.support-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.discord-hud {
+  background: var(--bg-main);
+  border: 1px solid var(--border-bright);
+  padding: 20px;
+  width: 100%;
+  max-width: 380px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  position: relative;
+}
+
+.discord-hud::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--accent-amber);
+  border-right: 2px solid var(--accent-amber);
+}
+
+.discord-hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--border-dim);
+  font-size: 0.78rem;
+}
+
+.discord-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+.discord-online-count {
+  color: var(--accent-amber);
+}
+
+.discord-members {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 148px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+
+.dc-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 6px 10px;
+  border-left: 2px solid var(--border-bright);
+}
+
+.dc-member img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.dc-member-status {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--accent-green);
+  text-transform: uppercase;
+}
+
+.dc-placeholder {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+
+.discord-join-btn {
+  width: 100%;
+  justify-content: center;
+}
+

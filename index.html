@@ -176,29 +176,42 @@
         </div>
       </div>
     </section>
-
-    <section id="support">
+    <section id="support" style="border-bottom: none;">
       <div class="container">
         <div class="support-box">
           <div class="support-text">
             <span class="section-code">04 // SUPPORT &amp; COMMS</span>
             <h2 data-i18n="sup_title">Поддержать соло-разработку</h2>
-            <p data-i18n="sup_desc">
+            <p data-i18n="sup_desc" style="margin-bottom: 24px;">
               Проект создаётся в одиночку. Любая поддержка через DALink помогает с ассетами, 
               звуком и развитием игры, а в Discord публикуются регулярные девлоги и закрытые тесты.
             </p>
-          </div>
-          <div class="cta-group">
-            <a href="https://dalink.to/lineofengagement" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_dalink">
+            <a href="https://dalink.to" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_dalink">
               [ ПОДДЕРЖАТЬ НА DALINK ]
             </a>
-            <a href="https://discord.gg/aawrXtTVjp" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_discord">
+          </div>
+
+          <div class="discord-hud" id="discord-widget">
+            <div class="discord-hud-header">
+              <div class="discord-hud-title">
+                <span class="online-dot"></span>
+                <span>COMMS NODE // DISCORD</span>
+              </div>
+              <span class="discord-online-count" id="dc-count">SCANNING...</span>
+            </div>
+
+            <div class="discord-members" id="dc-members">
+              <div class="dc-placeholder">Установка связи с узлом...</div>
+            </div>
+
+            <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-secondary discord-join-btn" id="dc-join-btn" data-i18n="btn_discord">
               [ DISCORD-СЕРВЕР РАЗРАБОТКИ ]
             </a>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <dialog class="dossier" id="dossier" aria-labelledby="dossier-title">
