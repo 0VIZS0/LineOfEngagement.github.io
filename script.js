@@ -36,9 +36,7 @@ const translations = {
     st_4: "Модульная оружейная система, баллистика и True First Person ADS",
     st_5: "Военный городок (4×4 км), патрульные маршруты и ИИ персонала",
     sec_footage: "Материалы с полигона",
-    media_title: "[ СЛОТ ДЛЯ ТРЕЙЛЕРА ИЛИ СКРИНШОТОВ ИЗ UE 5.7 ]",
-    media_sub: "Сюда можно вставить видео-фон с ночным дождём или галерею актуальных кадров билда.",
-    cam1_btn: "CAM_01 // КПП",
+        cam1_btn: "CAM_01 // КПП",
     cam2_btn: "CAM_02 // ПЕРИМЕТР",
     cam3_btn: "CAM_03 // СЕКТОР РХБЗ",
     cam1_label: "CAM_01 // КПП",
@@ -47,6 +45,12 @@ const translations = {
     cam1_desc: "Шлагбаум, проверка пропусков и досмотр транспорта.",
     cam2_desc: "Внешнее ограждение, ночной патрульный маршрут.",
     cam3_desc: "Зона ограниченного доступа. Обязательны средства защиты.",
+    cam1_title: "НЕТ ВИДЕОСИГНАЛА // ЗАШИФРОВАННЫЙ ПОТОК",
+    cam1_subtitle: "Сектор КПП-1: режим усиленного досмотра. Видеотрансляция ограничена протоколом безопасности объекта.",
+    cam2_title: "СИГНАЛ ОСЛАБЛЕН // ПОМЕХИ ПОГОДЫ",
+    cam2_subtitle: "Внешний периметр (Сектор-Б): плотные осадки, датчики движения в норме. Патруль на маршруте.",
+    cam3_title: "ДОСТУП ОГРАНИЧЕН // УРОВЕНЬ ДОПУСКА 4",
+    cam3_subtitle: "Изолированный контур РХБЗ: автоматическая блокировка шлюзов. Ожидание допуска командного центра.",
     btn_dossier: "[ ДОСЬЕ ОБЪЕКТА ]",
     dos_code: "БРИФИНГ // ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ",
     dos_close: "Закрыть",
@@ -91,9 +95,7 @@ const translations = {
     st_4: "Modular Weapon System, Ballistics & True First Person ADS",
     st_5: "Military Town (4×4 km), Patrol Routes & Personnel AI",
     sec_footage: "Field Footage",
-    media_title: "[ SLOT FOR UE 5.7 TRAILER OR SCREENSHOTS ]",
-    media_sub: "Drop in a looping night-rain gameplay video or an interactive screenshot gallery from the current build.",
-    cam1_btn: "CAM_01 // CHECKPOINT",
+        cam1_btn: "CAM_01 // CHECKPOINT",
     cam2_btn: "CAM_02 // PERIMETER",
     cam3_btn: "CAM_03 // CBRN SECTOR",
     cam1_label: "CAM_01 // CHECKPOINT",
@@ -102,6 +104,12 @@ const translations = {
     cam1_desc: "Barrier gate, ID checks and vehicle inspection.",
     cam2_desc: "Outer fence line, night patrol route.",
     cam3_desc: "Restricted zone. Protective equipment required.",
+    cam1_title: "NO VIDEO FEED // ENCRYPTED STREAM",
+    cam1_subtitle: "Checkpoint Alpha: heightened inspection protocol active. Live video stream restricted by facility security.",
+    cam2_title: "SIGNAL DEGRADED // WEATHER INTERFERENCE",
+    cam2_subtitle: "Outer Perimeter (Sector-B): heavy precipitation, motion sensors nominal. Patrol unit on route.",
+    cam3_title: "ACCESS RESTRICTED // CLEARANCE LEVEL 4",
+    cam3_subtitle: "CBRN Containment Zone: automated airlock seal engaged. Awaiting Command Center clearance.",
     btn_dossier: "[ SITE DOSSIER ]",
     dos_code: "BRIEFING // FOR OFFICIAL USE ONLY",
     dos_close: "Close",
@@ -129,8 +137,9 @@ langBtn.addEventListener('click', () => {
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (translations[currentLang][key]) {
-      el.textContent = translations[currentLang][key];
+    const translated = getTranslation(key);
+    if (translated) {
+      el.textContent = translated;
     }
   });
 
@@ -143,10 +152,14 @@ langBtn.addEventListener('click', () => {
 const camFrame = document.getElementById('cam-frame');
 const camButtons = document.querySelectorAll('.cam-btn');
 
+function getTranslation(key) {
+  return translations[currentLang][key] || '';
+}
+
 function setI18nKey(id, key) {
   const el = document.getElementById(id);
   el.setAttribute('data-i18n', key);
-  el.textContent = translations[currentLang][key];
+  el.textContent = getTranslation(key);
 }
 
 camButtons.forEach(btn => {
@@ -158,6 +171,8 @@ camButtons.forEach(btn => {
     camButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     setI18nKey('cam-label', `cam${cam}_label`);
     setI18nKey('cam-desc', `cam${cam}_desc`);
+    setI18nKey('cam-title', `cam${cam}_title`);
+    setI18nKey('cam-subtitle', `cam${cam}_subtitle`);
 
     // Reflow between remove and add restarts the animation on rapid clicks
     camFrame.classList.remove('glitch');
@@ -190,7 +205,7 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-// Tactical click SFX (off by default, choice is remembered)
+// Mechanical click SFX (off by default, choice is remembered)
 const sfxBtn = document.getElementById('sfx-toggle');
 let sfxOn = false;
 let audioCtx = null;
@@ -208,16 +223,27 @@ function playClick() {
   if (audioCtx.state === 'suspended') audioCtx.resume();
 
   const t = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
+  const duration = 0.018;
+  const buffer = audioCtx.createBuffer(1, duration * audioCtx.sampleRate, audioCtx.sampleRate);
+  const channel = buffer.getChannelData(0);
+  for (let i = 0; i < channel.length; i++) {
+    channel[i] = Math.random() * 2 - 1; // white noise -1..1
+  }
+
+  const source = audioCtx.createBufferSource();
+  source.buffer = buffer;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(950, t);
+
   const gain = audioCtx.createGain();
-  osc.type = 'square';
-  osc.frequency.setValueAtTime(1800, t);
-  osc.frequency.exponentialRampToValueAtTime(180, t + 0.04);
-  gain.gain.setValueAtTime(0.08, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-  osc.connect(gain).connect(audioCtx.destination);
-  osc.start(t);
-  osc.stop(t + 0.05);
+  gain.gain.setValueAtTime(0.15, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
+
+  source.connect(filter).connect(gain).connect(audioCtx.destination);
+  source.start(t);
+  source.stop(t + duration);
 }
 
 sfxBtn.addEventListener('click', () => {
