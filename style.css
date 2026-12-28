@@ -801,3 +801,16 @@ body::before {
   justify-content: center;
 }
 
+@media (max-width: 768px) {
+
+  .hero,
+  .hero::before {
+    background-position: 60% 55% !important;
+    background-size: cover !important;
+  }
+  
+  .hero img:not(.hero-logo) {
+    object-fit: cover !important;
+    object-position: 60% 55% !important;
+  }
+}
